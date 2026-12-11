@@ -568,8 +568,7 @@
           : `<span class="badge badge-unship">未出貨</span>`;
 
       const cleanIg = String(o.igHandle || "").replace(/^@/, "");
-      const itemsFormatted = String(o.items || "").split(" / ").join("
-");
+      const itemsFormatted = String(o.items || "").split(" / ").join("\n");
       const hasNote = o.note && o.note !== "無";
 
       return `
@@ -654,11 +653,7 @@
   function copyReply(orderId) {
     const o = allOrders.find(x => x.orderId === orderId);
     if (!o) return;
-    const msg = `感謝預購 HCC × SOUTHSIDEBOYZ 首次聯名！
-訂單編號：${o.orderId}
-訂購明細：${o.items}
-取貨方式：${o.shipping}
-我們已確認收到您的款項（NT$ ${Number(o.grandTotal).toLocaleString()}），商品製作完成後將第一時間通知您！`;
+    const msg = `感謝預購 HCC × SOUTHSIDEBOYZ 首次聯名！\n訂單編號：${o.orderId}\n訂購明細：${o.items}\n取貨方式：${o.shipping}\n我們已確認收到您的款項（NT$ ${Number(o.grandTotal).toLocaleString()}），商品製作完成後將第一時間通知您！`;
     navigator.clipboard.writeText(msg).then(() => {
       showToast("📋 已複製對帳確認訊息！");
     }).catch(() => {
@@ -676,8 +671,7 @@
       o.note, o.payStatus, o.shipStatus
     ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
 
-    const csvContent = "﻿" + [headers.join(","), ...rows].join("
-");
+    const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
