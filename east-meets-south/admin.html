@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HCC × SOUTHSIDEBOYZ｜訂單後台管理系統</title>
+  <style>
+    :root {
+      --primary-dark: #0f172a;
+      --secondary-dark: #334155;
+      --accent-blue: #2563eb;
+      --success-green: #15803d;
+      --warn-amber: #b45309;
+      --danger-red: #dc2626;
+      --bg-color: #f1f5f9;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #64748b;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg-color); margin: 0; padding: 14px 10px 40px; color: var(--text-main); }
+    .wrapper { max-width: 720px; margin: 0 auto; }
+
+    /* 登入畫面 */
+    .login-box {
+      max-width: 380px;
+      margin: 60px auto;
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border-color);
+      text-align: center;
+    }
+    .login-box h1 { font-size: 1.25rem; margin: 0 0 6px; font-weight: 800; }
+    .login-box p { font-size: 0.86rem; color: var(--text-sub); margin: 0 0 18px; }
+    .login-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      outline: none;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+    .login-input:focus { border-color: var(--primary-dark); }
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary-dark);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* 頂部標題列 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .topbar-title { font-size: 1.15rem; font-weight: 900; color: var(--primary-dark); }
+    .topbar-actions { display: flex; gap: 6px; }
+    .btn-sm {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--secondary-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-sm:hover { background: #f8fafc; }
+
+    /* KPI 摘要卡片 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 560px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--text-sub); font-weight: 700; margin-bottom: 4px; }
+    .kpi-val { font-size: 1.2rem; font-weight: 900; color: var(--primary-dark); }
+    .kpi-val.green { color: var(--success-green); }
+    .kpi-val.amber { color: var(--warn-amber); }
+    .kpi-val.blue { color: var(--accent-blue); }
+
+    /* 摺疊統計表 */
+    .accordion-box {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .accordion-header {
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #f8fafc;
+    }
+    .accordion-body { display: none; padding: 12px 14px; border-top: 1px solid var(--border-color); }
+    .accordion-body.open { display: block; }
+    .stat-group-title { font-size: 0.82rem; font-weight: 800; color: var(--secondary-dark); margin: 8px 0 6px; }
+    .stat-group-title:first-child { margin-top: 0; }
+    .size-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .size-chip {
+      background: #f1f5f9;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .size-chip.has-qty { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+
+    /* 搜尋與篩選列 */
+    .filter-bar {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      margin-bottom: 9px;
+      outline: none;
+      background: #f8fafc;
+    }
+    .search-input:focus { border-color: var(--primary-dark); background: #fff; }
+    .filter-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .ftab {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--secondary-dark);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ftab.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+
+    /* 訂單卡片 */
+    .order-card {
+      background: #fff;
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .order-card.cancelled { opacity: 0.62; background: #f8fafc; }
+    .oc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .oc-id { font-size: 0.85rem; font-weight: 900; color: var(--accent-blue); }
+    .oc-time { font-size: 0.74rem; color: var(--text-sub); margin-top: 2px; }
+    .oc-total { font-size: 1.08rem; font-weight: 900; color: #e11d48; text-align: right; }
+    .oc-badges { display: flex; gap: 4px; justify-content: flex-end; margin-top: 3px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-unpaid { background: #fef3c7; color: #b45309; }
+    .badge-paid { background: #dcfce7; color: #15803d; }
+    .badge-cancel { background: #fee2e2; color: #dc2626; }
+    .badge-unship { background: #f1f5f9; color: #475569; }
+    .badge-shipped { background: #dbeafe; color: #1d4ed8; }
+
+    .oc-customer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-color);
+      margin-bottom: 8px;
+    }
+    .ig-pill {
+      background: #fdf2f8;
+      color: #be185d;
+      border: 1px solid #fbcfe8;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .oc-items {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.55;
+      margin-bottom: 8px;
+      white-space: pre-line;
+    }
+    .oc-ship {
+      font-size: 0.82rem;
+      color: var(--secondary-dark);
+      background: #f8fafc;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .oc-note {
+      font-size: 0.8rem;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 5px 10px;
+      border-radius: 7px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .oc-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-color);
+    }
+    .act-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .act-btn.pay-on { background: #15803d; color: #fff; border-color: #15803d; }
+    .act-btn.ship-on { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .act-btn.copy-btn { background: #f8fafc; color: var(--secondary-dark); }
+    .act-btn.cancel-btn { flex: 0 0 auto; min-width: 58px; color: #dc2626; }
+    .act-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 9999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+  <!-- 登入區 -->
+  <div id="loginSection" class="login-box">
+    <h1>HCC 聯名預購後台</h1>
+    <p>請輸入管理密碼以檢視與管理訂單</p>
+    <input type="password" id="pwdInput" class="login-input" placeholder="輸入管理密碼" onkeydown="if(event.key==='Enter') doLogin()">
+    <button type="button" class="btn-primary" id="loginBtn" onclick="doLogin()">登入後台</button>
+  </div>
+
+  <!-- 主管理區 -->
+  <div id="adminSection" style="display:none;">
+    <div class="topbar">
+      <div class="topbar-title">📋 HCC × SOUTHSIDEBOYZ 訂單後台</div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-sm" onclick="loadOrders()">🔄 重新整理</button>
+        <button type="button" class="btn-sm" onclick="exportCSV()">📥 匯出 CSV</button>
+        <button type="button" class="btn-sm" onclick="doLogout()">登出</button>
+      </div>
+    </div>
+
+    <!-- KPI 總覽 -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">有效訂單</div>
+        <div class="kpi-val" id="kpiTotalOrders">0 筆</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">待對帳</div>
+        <div class="kpi-val amber" id="kpiUnpaid">0 筆</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">已收款總額</div>
+        <div class="kpi-val green" id="kpiPaidAmount">$0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">待出貨 / 面交</div>
+        <div class="kpi-val blue" id="kpiUnshipped">0 筆</div>
+      </div>
+    </div>
+
+    <!-- 可摺疊：各款式尺寸數量統計 -->
+    <div class="accordion-box">
+      <div class="accordion-header" onclick="toggleStats()">
+        <span id="statHeaderSummary">📊 展開各款式尺寸件數統計（有效訂單彙總）</span>
+        <span id="statArrow">▼</span>
+      </div>
+      <div class="accordion-body" id="statBody"></div>
+    </div>
+
+    <!-- 搜尋與狀態篩選 -->
+    <div class="filter-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋 訂單編號 / 姓名 / IG帳號 / 手機 / 門市..." oninput="renderOrders()">
+      <div class="filter-tabs" id="filterTabs">
+        <div class="ftab active" data-filter="all" onclick="setFilter('all')">全部</div>
+        <div class="ftab" data-filter="unpaid" onclick="setFilter('unpaid')">🟡 未對帳</div>
+        <div class="ftab" data-filter="ready" onclick="setFilter('ready')">🟢 已對帳待出貨</div>
+        <div class="ftab" data-filter="shipped" onclick="setFilter('shipped')">📦 已出貨/面交</div>
+        <div class="ftab" data-filter="cancelled" onclick="setFilter('cancelled')">❌ 已取消</div>
+      </div>
+    </div>
+
+    <!-- 訂單列表容器 -->
+    <div id="orderListContainer"></div>
+  </div>
+</div>
+
+<div class="toast" id="toastMsg"></div>
+
+<script>
+  // 與前端共用的 Google Apps Script Web App 網址
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzwQW6P2wpNzLMGB4nlN008qMVKRcDz_3SdJ6hrEgjP5q9SVLT8Y1nCOlLqUSLeTo-t/exec";
+
+  let adminPwd = sessionStorage.getItem("hcc_admin_pwd") || "";
+  let allOrders = [];
+  let currentFilter = "all";
+
+  window.addEventListener("DOMContentLoaded", () => {
+    if (adminPwd) {
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("adminSection").style.display = "block";
+      loadOrders();
+    }
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById("toastMsg");
+    t.innerText = msg;
+    t.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+  }
+
+  async function doLogin() {
+    const pwd = document.getElementById("pwdInput").value.trim();
+    if (!pwd) return alert("請輸入管理密碼");
+    const btn = document.getElementById("loginBtn");
+    btn.disabled = true;
+    btn.innerText = "驗證中...";
+    adminPwd = pwd;
+    const ok = await loadOrders(true);
+    btn.disabled = false;
+    btn.innerText = "登入後台";
+    if (ok) {
+      sessionStorage.setItem("hcc_admin_pwd", pwd);
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("adminSection").style.display = "block";
+    }
+  }
+
+  function doLogout() {
+    sessionStorage.removeItem("hcc_admin_pwd");
+    adminPwd = "";
+    location.reload();
+  }
+
+  async function loadOrders(isLoginCheck = false) {
+    const container = document.getElementById("orderListContainer");
+    if (!isLoginCheck) {
+      container.innerHTML = `<div class="empty-state">⏳ 正在讀取最新訂單資料...</div>`;
+    }
+    try {
+      const url = `${SCRIPT_URL}?action=list&pwd=${encodeURIComponent(adminPwd)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.status === "unauthorized") {
+        adminPwd = "";
+        sessionStorage.removeItem("hcc_admin_pwd");
+        alert("密碼錯誤，請重新輸入！");
+        return false;
+      }
+      if (data.status !== "success") {
+        throw new Error(data.message || "讀取失敗");
+      }
+      // 最新訂單排在最前面
+      allOrders = (data.orders || []).slice().reverse();
+      updateDashboard();
+      renderOrders();
+      return true;
+    } catch (err) {
+      if (isLoginCheck) {
+        alert("連線失敗或密碼驗證錯誤：" + err.message);
+      } else {
+        container.innerHTML = `<div class="empty-state">⚠️ 讀取失敗，請確認 Apps Script 已更新並重新部署</div>`;
+      }
+      return false;
+    }
+  }
+
+  function toggleStats() {
+    const body = document.getElementById("statBody");
+    const arrow = document.getElementById("statArrow");
+    body.classList.toggle("open");
+    arrow.innerText = body.classList.contains("open") ? "▲" : "▼";
+  }
+
+  function setFilter(f) {
+    currentFilter = f;
+    document.querySelectorAll(".ftab").forEach(el => {
+      el.classList.toggle("active", el.dataset.filter === f);
+    });
+    renderOrders();
+  }
+
+  function updateDashboard() {
+    const valid = allOrders.filter(o => o.payStatus !== "已取消");
+    const unpaid = valid.filter(o => o.payStatus !== "已對帳");
+    const paid = valid.filter(o => o.payStatus === "已對帳");
+    const unshipped = valid.filter(o => o.shipStatus === "未出貨");
+
+    const paidSum = paid.reduce((acc, o) => acc + Number(o.grandTotal || 0), 0);
+
+    document.getElementById("kpiTotalOrders").innerText = `${valid.length} 筆`;
+    document.getElementById("kpiUnpaid").innerText = `${unpaid.length} 筆`;
+    document.getElementById("kpiPaidAmount").innerText = `NT$ ${paidSum.toLocaleString()}`;
+    document.getElementById("kpiUnshipped").innerText = `${unshipped.length} 筆`;
+
+    // 解析各款式與尺寸統計（僅計算非取消訂單）
+    const sizeCounts = {
+      "成人帽 T": { XS: 0, S: 0, M: 0, L: 0, XL: 0, "2XL": 0, "3XL": 0 },
+      "成人薄長袖": { S: 0, M: 0, L: 0, XL: 0, "2XL": 0, "3XL": 0, "4XL": 0, "5XL": 0 },
+      "兒童帽 T": { "110": 0, "120": 0, "130": 0, "150": 0 }
+    };
+    let totalApparel = 0;
+    let totalStickers = 0;
+
+    valid.forEach(o => {
+      totalApparel += Number(o.apparelQty || 0);
+      totalStickers += Number(o.stickerQty || 0);
+      const parts = String(o.items || "").split(" / ");
+      parts.forEach(p => {
+        const m = p.match(/^(成人帽 T|成人薄長袖|兒童帽 T)\s*\(([^)]+)\)\s*x\s*(\d+)/);
+        if (m) {
+          const prod = m[1];
+          const sz = m[2];
+          const q = parseInt(m[3], 10) || 0;
+          if (sizeCounts[prod] && sizeCounts[prod][sz] !== undefined) {
+            sizeCounts[prod][sz] += q;
+          }
+        }
+      });
+    });
+
+    document.getElementById("statHeaderSummary").innerText =
+      `📊 展開尺寸統計（服飾共 ${totalApparel} 件・貼紙 ${totalStickers} 組）`;
+
+    let html = "";
+    Object.keys(sizeCounts).forEach(prod => {
+      const entries = Object.entries(sizeCounts[prod]);
+      const prodSum = entries.reduce((s, [, q]) => s + q, 0);
+      html += `<div class="stat-group-title">${prod}（共 ${prodSum} 件）</div><div class="size-chips">`;
+      entries.forEach(([sz, q]) => {
+        html += `<span class="size-chip ${q > 0 ? 'has-qty' : ''}">${sz}: ${q}</span>`;
+      });
+      html += `</div>`;
+    });
+    html += `<div class="stat-group-title">聯名限定貼紙（兩入一組）：共 ${totalStickers} 組</div>`;
+    document.getElementById("statBody").innerHTML = html;
+  }
+
+  function renderOrders() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const container = document.getElementById("orderListContainer");
+
+    const filtered = allOrders.filter(o => {
+      if (currentFilter === "unpaid" && o.payStatus !== "未對帳") return false;
+      if (currentFilter === "ready" && !(o.payStatus === "已對帳" && o.shipStatus === "未出貨")) return false;
+      if (currentFilter === "shipped" && !(o.shipStatus === "已出貨" || o.shipStatus === "已面交")) return false;
+      if (currentFilter === "cancelled" && o.payStatus !== "已取消") return false;
+
+      if (q) {
+        const hay = `${o.orderId} ${o.name} ${o.igHandle} ${o.phone} ${o.shipping} ${o.items}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="empty-state">目前沒有符合條件的訂單</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(o => {
+      const isCancel = o.payStatus === "已取消";
+      const isPaid = o.payStatus === "已對帳";
+      const isShipped = (o.shipStatus === "已出貨" || o.shipStatus === "已面交");
+      const isHualien = String(o.shipping || "").includes("花蓮面交");
+      const targetShipLabel = isHualien ? "已面交" : "已出貨";
+
+      const payBadge = isCancel
+        ? `<span class="badge badge-cancel">已取消</span>`
+        : isPaid
+          ? `<span class="badge badge-paid">已對帳</span>`
+          : `<span class="badge badge-unpaid">未對帳</span>`;
+
+      const shipBadge = isCancel
+        ? ""
+        : isShipped
+          ? `<span class="badge badge-shipped">${o.shipStatus}</span>`
+          : `<span class="badge badge-unship">未出貨</span>`;
+
+      const cleanIg = String(o.igHandle || "").replace(/^@/, "");
+      const itemsFormatted = String(o.items || "").split(" / ").join("
+");
+      const hasNote = o.note && o.note !== "無";
+
+      return `
+        <div class="order-card ${isCancel ? 'cancelled' : ''}" id="card_${o.orderId}">
+          <div class="oc-top">
+            <div>
+              <div class="oc-id">${o.orderId}</div>
+              <div class="oc-time">${o.timestamp}</div>
+            </div>
+            <div>
+              <div class="oc-total">NT$ ${Number(o.grandTotal || 0).toLocaleString()}</div>
+              <div class="oc-badges">${payBadge}${shipBadge}</div>
+            </div>
+          </div>
+
+          <div class="oc-customer">
+            <span>👤 ${escapeHtml(o.name)}</span>
+            <span>📞 ${escapeHtml(o.phone)}</span>
+            <a class="ig-pill" href="https://instagram.com/${encodeURIComponent(cleanIg)}" target="_blank">IG: @${escapeHtml(cleanIg)}</a>
+          </div>
+
+          <div class="oc-items">${escapeHtml(itemsFormatted)}</div>
+          <div class="oc-ship">📦 ${escapeHtml(o.shipping)}</div>
+          ${hasNote ? `<div class="oc-note">📝 備註：${escapeHtml(o.note)}</div>` : ""}
+
+          <div class="oc-actions">
+            <button type="button" class="act-btn ${isPaid ? 'pay-on' : ''}"
+              onclick="updateOrderStatus('${o.orderId}', 'payStatus', '${isPaid ? '未對帳' : '已對帳'}')">
+              ${isPaid ? '✔ 已對帳' : '標記已對帳'}
+            </button>
+            <button type="button" class="act-btn ${isShipped ? 'ship-on' : ''}"
+              onclick="updateOrderStatus('${o.orderId}', 'shipStatus', '${isShipped ? '未出貨' : targetShipLabel}')">
+              ${isShipped ? '✔ ' + o.shipStatus : '標記' + targetShipLabel}
+            </button>
+            <button type="button" class="act-btn copy-btn" onclick="copyReply('${o.orderId}')">
+              📋 複製對帳回覆
+            </button>
+            <button type="button" class="act-btn cancel-btn"
+              onclick="updateOrderStatus('${o.orderId}', 'payStatus', '${isCancel ? '未對帳' : '已取消'}')">
+              ${isCancel ? '恢復' : '取消'}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function updateOrderStatus(orderId, field, value) {
+    const order = allOrders.find(o => o.orderId === orderId);
+    if (!order) return;
+
+    const oldVal = order[field];
+    order[field] = value;
+    updateDashboard();
+    renderOrders();
+
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "updateStatus",
+          pwd: adminPwd,
+          orderId: orderId,
+          field: field,
+          value: value
+        })
+      });
+      const result = await res.json();
+      if (result.status !== "success") {
+        throw new Error(result.message || "更新失敗");
+      }
+      showToast(`✔ ${orderId} 已更新為「${value}」`);
+    } catch (err) {
+      order[field] = oldVal;
+      updateDashboard();
+      renderOrders();
+      alert("更新失敗：" + err.message);
+    }
+  }
+
+  function copyReply(orderId) {
+    const o = allOrders.find(x => x.orderId === orderId);
+    if (!o) return;
+    const msg = `感謝預購 HCC × SOUTHSIDEBOYZ 首次聯名！
+訂單編號：${o.orderId}
+訂購明細：${o.items}
+取貨方式：${o.shipping}
+我們已確認收到您的款項（NT$ ${Number(o.grandTotal).toLocaleString()}），商品製作完成後將第一時間通知您！`;
+    navigator.clipboard.writeText(msg).then(() => {
+      showToast("📋 已複製對帳確認訊息！");
+    }).catch(() => {
+      prompt("請手動複製以下訊息：", msg);
+    });
+  }
+
+  function exportCSV() {
+    const valid = allOrders.filter(o => o.payStatus !== "已取消");
+    if (valid.length === 0) return alert("目前沒有可匯出的有效訂單");
+    const headers = ["訂單編號", "訂購時間", "訂購姓名", "聯絡電話", "IG帳號", "取貨方式與門市", "訂購商品明細", "服飾件數", "貼紙組數", "運費", "應付總額", "訂單備註", "對帳狀態", "出貨狀態"];
+    const rows = valid.map(o => [
+      o.orderId, o.timestamp, o.name, o.phone, o.igHandle, o.shipping,
+      o.items, o.apparelQty, o.stickerQty, o.shippingFee, o.grandTotal,
+      o.note, o.payStatus, o.shipStatus
+    ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+
+    const csvContent = "﻿" + [headers.join(","), ...rows].join("
+");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `HCC聯名預購訂單_${new Date().toISOString().slice(0,10)}.csv`;
+    link.click();
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+</script>
+
+</body>
+</html>
