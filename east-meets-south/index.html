@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HCC × SOUTHSIDEBOYZ｜首次聯名・正式開放預購</title>
+  <!-- 引入 html2canvas 支援一鍵產生明細圖 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --primary-dark: #0f172a;
+      --secondary-dark: #334155;
+      --accent-blue: #2563eb;
+      --success-green: #15803d;
+      --price-red: #e11d48;
+      --bg-color: #f1f5f9;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --border-focus: #0f172a;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+    }
+    
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg-color); margin: 0; padding: 16px 8px; color: var(--text-main); }
+    .main-wrapper { max-width: 520px; margin: 0 auto; }
+
+    /* 表單卡片容器 */
+    .card-box {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 20px 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* 頂部形象圖 (只在第一頁顯示) */
+    .banner-wrapper {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+      background: #000;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .banner-wrapper img { width: 100%; height: auto; display: block; }
+
+    /* 標題與文案排版 */
+    .shop-title { font-size: 1.32rem; font-weight: 800; text-align: center; margin: 0 0 14px; color: var(--primary-dark); letter-spacing: -0.3px; line-height: 1.4; }
+    .shop-desc {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      text-align: left;
+      margin-bottom: 22px;
+      line-height: 1.68;
+      white-space: pre-line;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* 區塊題目標題 */
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--border-color);
+    }
+    .block-header-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .block-tag {
+      width: 6px;
+      height: 18px;
+      background: var(--primary-dark);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* 欄位樣式 */
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; color: var(--secondary-dark); }
+    .required-star { color: #ef4444; margin-left: 2px; }
+    input[type="text"], input[type="tel"], select, textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border-color); border-radius: 10px; font-size: 0.95rem; outline: none; transition: 0.2s; background: #f8fafc; color: var(--text-main);
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--border-focus); background: #fff; box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08); }
+    .form-row { display: flex; gap: 10px; }
+    .form-row .form-group { flex: 1; margin-bottom: 0; }
+
+    /* 取貨方式切換卡片 */
+    .shipping-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .shipping-tab-btn {
+      flex: 1; border: 1.5px solid var(--border-color); border-radius: 10px; padding: 12px 8px; text-align: center; cursor: pointer; font-size: 0.9rem; font-weight: 700; transition: 0.2s; background: #f8fafc; color: var(--secondary-dark);
+    }
+    .shipping-tab-btn.active { border-color: var(--primary-dark); background: var(--primary-dark); color: #fff; }
+    .pickup-notice { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; display: none; }
+    .map-link { font-size: 0.82rem; color: var(--accent-blue); text-decoration: none; font-weight: 600; margin-left: 6px; }
+
+    /* 商品選購卡片 */
+    .product-card {
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fafbfc;
+      margin-bottom: 16px;
+    }
+    .product-card.sticker-locked {
+      opacity: 0.72;
+      background: #f1f5f9;
+    }
+    .product-header-bar {
+      padding: 14px 14px 10px;
+      background: #fff;
+    }
+    .product-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .product-price-tag {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--price-red);
+    }
+    .product-sub-note {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .product-img-box {
+      width: 100%;
+      background: #111;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+    }
+    .product-img-box.clickable {
+      cursor: pointer;
+    }
+    .product-img-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .img-zoom-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .product-info-body {
+      padding: 14px;
+    }
+
+    /* 尺寸與數量列 */
+    .variant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .variant-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .size-select {
+      flex: 1;
+      padding: 8px 10px !important;
+      font-size: 0.92rem !important;
+      font-weight: 700;
+      background: #f8fafc !important;
+      border-radius: 8px !important;
+    }
+    .counter-group { display: flex; align-items: center; gap: 6px; }
+    .counter-btn { width: 32px; height: 32px; border: 1px solid var(--border-color); background: #f8fafc; border-radius: 8px; cursor: pointer; font-size: 1.15rem; font-weight: bold; display: flex; align-items: center; justify-content: center; user-select: none; color: var(--primary-dark); }
+    .counter-btn:hover { background: #e2e8f0; }
+    .counter-btn.disabled { opacity: 0.4; pointer-events: none; }
+    .counter-val { min-width: 26px; text-align: center; font-weight: 800; font-size: 1rem; }
+    .remove-row-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: #fee2e2;
+      color: #dc2626;
+      border-radius: 7px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+    .add-variant-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px;
+      background: #fff;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      color: var(--secondary-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .add-variant-btn:hover {
+      border-color: var(--primary-dark);
+      color: var(--primary-dark);
+      background: #f8fafc;
+    }
+
+    /* 貼紙加購提示條 */
+    .sticker-lock-msg {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .sticker-unlock-msg {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    /* 即時金額試算條 */
+    .live-summary-bar {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .live-summary-left {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+    .live-summary-right {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--price-red);
+    }
+
+    /* 按鈕共通樣式 */
+    .btn { width: 100%; padding: 14px; border-radius: 12px; font-size: 1rem; font-weight: 800; cursor: pointer; border: none; transition: 0.2s; text-align: center; }
+    .btn-main { background: var(--primary-dark); color: #fff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15); }
+    .btn-main:active { transform: scale(0.98); }
+    .btn-main:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border-color); color: var(--text-sub); }
+    .btn-save { background: var(--success-green); color: #fff; }
+    
+    /* Instagram 官方漸層按鈕 */
+    .btn-ig {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; border-radius: 12px; font-weight: 800; margin-top: 10px; font-size: 0.95rem; box-shadow: 0 4px 14px rgba(220, 39, 67, 0.25);
+    }
+    .btn-ig svg { width: 20px; height: 20px; fill: currentColor; }
+    .btn-group { display: flex; gap: 10px; margin-top: 18px; }
+
+    /* 步驟切換 */
+    .step-section { display: none; }
+    .step-section.active { display: block; }
+
+    /* 明細與憑證卡片 */
+    .receipt-card { border: 2px dashed #cbd5e1; border-radius: 14px; padding: 18px; background: #fff; margin-bottom: 16px; }
+    .receipt-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.92rem; }
+    .receipt-row .k { color: var(--text-sub); flex-shrink: 0; }
+    .receipt-row .v { font-weight: 700; text-align: right; max-width: 68%; word-break: break-word; line-height: 1.5; }
+    .receipt-row.total { font-size: 1.25rem; font-weight: 900; color: var(--price-red); border-top: 1.5px dashed var(--border-color); padding-top: 10px; margin-top: 10px; }
+
+    /* 付款資訊卡 */
+    .payment-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px; margin-top: 14px; }
+    .payment-box h4 { margin: 0 0 6px; color: #1d4ed8; font-size: 0.98rem; }
+    .payment-box p { margin: 4px 0; font-size: 0.9rem; color: #1e40af; }
+
+    /* 尺寸表彈窗 (Modal) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(3px);
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      animation: modalPop 0.18s ease-out;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+    .modal-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .modal-close-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: #e2e8f0;
+      color: var(--primary-dark);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-body {
+      padding: 12px;
+      overflow-y: auto;
+      text-align: center;
+      background: #fff;
+    }
+    .modal-body img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    .modal-fallback-msg {
+      padding: 28px 16px;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+  
+  <!-- ==================== STEP 1: 表單填寫頁 ==================== -->
+  <div id="step1" class="step-section active">
+    
+    <!-- 頂部宣傳圖 (載入 banner.png) -->
+    <div class="banner-wrapper">
+      <img src="banner.png" alt="HCC × SOUTHSIDEBOYZ" onerror="this.style.display='none'">
+    </div>
+
+    <div class="card-box">
+      <!-- 主標題與商品介紹文案 -->
+      <h1 class="shop-title">HCC × SOUTHSIDEBOYZ<br>首次聯名・正式開放預購</h1>
+      <div class="shop-desc">EAST MEETS SOUTH.
+東部 × 南部｜不同城市・相同熱愛。
+
+這次 HCC 首度攜手我們的南部偶像 SOUTHSIDEBOYZ，將雙方最具代表性的品牌元素融合，推出全新的聯名服飾。
+
+不只是一次聯名，更是兩個品牌之間的風格碰撞。
+
+｜聯名設計理念｜
+
+- 正面胸口
+以 SOUTHSIDEBOYZ 經典 Logo 為主軸，融入 HCC 招牌幽靈，低調呈現雙方的聯名身份。
+
+- 背面主視覺
+將 HCC 經典幽靈布與兔子頭造型結合，保留招牌墨鏡與個性，打造專屬於這次聯名的全新角色。
+
+- 雙袖設計
+採用日式毛筆書法，分別呈現：
+
+イーストボーイズ｜東部男孩
+サウスボーイズ｜南部男孩
+
+象徵東部與南部的連結，將彼此的地域特色融入街頭文化。
+
+這次更特別推出兒童版本，讓大朋友、小朋友都能一起穿上聯名服飾，打造專屬於我們的親子穿搭。
+
+｜預購款式及售價｜
+
+- 成人帽 T｜NT$1,380
+尺寸：XS－3XL
+
+- 成人薄長袖｜NT$980
+尺寸：S－5XL
+
+- 兒童帽 T｜NT$850
+尺寸：110／120／130／150
+
+｜聯名限定貼紙｜
+
+本次特別推出聯名限定貼紙（兩入一組），凡購買任一款聯名服飾，即可以 NT$200 加購一組限定貼紙。
+
+※ 限服飾購買者加購，恕不單獨販售。
+
+｜預購期間｜
+
+即日起至 12/14 止
+僅有四天預購時間，喜歡這次聯名的朋友，記得把握機會！
+
+從東部出發，與南部接軌。
+距離從來不是問題，熱愛才是我們相聚的理由。
+
+EAST MEETS SOUTH.
+不同城市，相同熱愛。</div>
+
+      <!-- 區塊 1: 訂購人資料 -->
+      <div class="block-header">
+        <div class="block-header-title"><span class="block-tag"></span>1. 訂購人資料</div>
+      </div>
+      <div class="form-group">
+        <label for="name">訂購人真實姓名<span class="required-star">*</span></label>
+        <input type="text" id="name" required placeholder="請填寫收件人真實姓名">
+      </div>
+      <div class="form-group">
+        <label for="phone">聯絡手機號碼<span class="required-star">*</span></label>
+        <input type="tel" id="phone" required placeholder="例如：0912345678">
+      </div>
+      <div class="form-group">
+        <label for="igHandle">IG 帳號名稱<span class="required-star">*</span></label>
+        <input type="text" id="igHandle" required placeholder="例如：@just20240811 或 just20240811">
+      </div>
+
+      <!-- 區塊 2: 取貨方式 -->
+      <div class="block-header" style="margin-top: 20px;">
+        <div class="block-header-title"><span class="block-tag"></span>2. 取貨方式</div>
+      </div>
+      <div class="shipping-tabs">
+        <div class="shipping-tab-btn active" id="tab711" onclick="selectShipping('7-11')">
+          7-11 超商取貨 (+NT$60)
+        </div>
+        <div class="shipping-tab-btn" id="tabHualien" onclick="selectShipping('hualien')">
+          花蓮面交 (免運費)
+        </div>
+      </div>
+
+      <div id="storeArea">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="storeNumber">
+              7-11 門市店號 (6碼)<span class="required-star">*</span>
+              <a href="https://emap.pcsc.com.tw/" target="_blank" class="map-link">🔍查詢門市</a>
+            </label>
+            <input type="text" id="storeNumber" placeholder="例如：123456" maxlength="8">
+          </div>
+          <div class="form-group">
+            <label for="storeName">7-11 門市店名<span class="required-star">*</span></label>
+            <input type="text" id="storeName" placeholder="例如：欣欣門市">
+          </div>
+        </div>
+      </div>
+
+      <div id="hualienNotice" class="pickup-notice">
+        📍 花蓮面交：到貨後通知及約地點取件。
+      </div>
+
+      <!-- 區塊 3: 商品選購 -->
+      <div class="block-header" style="margin-top: 20px;">
+        <div class="block-header-title"><span class="block-tag"></span>3. 商品選購</div>
+      </div>
+
+      <!-- 商品 1：成人帽 T -->
+      <div class="product-card">
+        <div class="product-header-bar">
+          <div class="product-name">
+            <span>成人帽 T</span>
+            <span class="product-price-tag">NT$ 1,380 / 件</span>
+          </div>
+          <div class="product-sub-note">尺寸：XS － 3XL</div>
+        </div>
+        <div class="product-img-box clickable" id="imgBox_hoodie" onclick="openSizeModal('成人帽 T 尺寸參考表', 'hoodie_size.jpg')">
+          <img src="hoodie.jpg" alt="成人帽 T" onerror="document.getElementById('imgBox_hoodie').style.display='none'">
+          <span class="img-zoom-badge">🔍 點擊查看尺寸表</span>
+        </div>
+        <div class="product-info-body">
+          <div class="variant-list" id="list_hoodie"></div>
+          <button type="button" class="add-variant-btn" onclick="addVariantRow('hoodie')">＋ 新增其他尺寸（成人帽 T）</button>
+        </div>
+      </div>
+
+      <!-- 商品 2：成人薄長袖 -->
+      <div class="product-card">
+        <div class="product-header-bar">
+          <div class="product-name">
+            <span>成人薄長袖</span>
+            <span class="product-price-tag">NT$ 980 / 件</span>
+          </div>
+          <div class="product-sub-note">尺寸：S － 5XL</div>
+        </div>
+        <div class="product-img-box clickable" id="imgBox_longsleeve" onclick="openSizeModal('成人薄長袖 尺寸參考表', 'longsleeve_size.jpg')">
+          <img src="longsleeve.jpg" alt="成人薄長袖" onerror="document.getElementById('imgBox_longsleeve').style.display='none'">
+          <span class="img-zoom-badge">🔍 點擊查看尺寸表</span>
+        </div>
+        <div class="product-info-body">
+          <div class="variant-list" id="list_longsleeve"></div>
+          <button type="button" class="add-variant-btn" onclick="addVariantRow('longsleeve')">＋ 新增其他尺寸（成人薄長袖）</button>
+        </div>
+      </div>
+
+      <!-- 商品 3：兒童帽 T -->
+      <div class="product-card">
+        <div class="product-header-bar">
+          <div class="product-name">
+            <span>兒童帽 T</span>
+            <span class="product-price-tag">NT$ 850 / 件</span>
+          </div>
+          <div class="product-sub-note">尺寸：110 ／ 120 ／ 130 ／ 150</div>
+        </div>
+        <div class="product-img-box clickable" id="imgBox_kids" onclick="openSizeModal('兒童帽 T 尺寸參考表', 'kids_size.jpg')">
+          <img src="kids.jpg" alt="兒童帽 T" onerror="document.getElementById('imgBox_kids').style.display='none'">
+          <span class="img-zoom-badge">🔍 點擊查看尺寸表</span>
+        </div>
+        <div class="product-info-body">
+          <div class="variant-list" id="list_kids"></div>
+          <button type="button" class="add-variant-btn" onclick="addVariantRow('kids')">＋ 新增其他尺寸（兒童帽 T）</button>
+        </div>
+      </div>
+
+      <!-- 商品 4：聯名限定貼紙 (加購商品：兩入一組) -->
+      <div class="product-card sticker-locked" id="stickerCard">
+        <div class="product-header-bar">
+          <div class="product-name">
+            <span>聯名限定貼紙（兩入一組）</span>
+            <span class="product-price-tag">NT$ 200 / 組</span>
+          </div>
+          <div class="product-sub-note">※ 每組兩入，限服飾購買者加購，恕不單獨販售</div>
+        </div>
+        <div class="product-img-box" id="imgBox_sticker">
+          <img src="sticker.jpg" alt="聯名限定貼紙" onerror="document.getElementById('imgBox_sticker').style.display='none'">
+        </div>
+        <div class="product-info-body">
+          <div class="sticker-lock-msg" id="stickerLockMsg">🔒 請先選購任一款聯名服飾（至少 1 件），即可解鎖加購限定貼紙</div>
+          <div class="sticker-unlock-msg" id="stickerUnlockMsg">✔ 已解鎖加購資格！可自由選擇加購組數（每組兩入）</div>
+          <div class="variant-row" style="justify-content: space-between; padding: 10px 14px;">
+            <span style="font-size: 0.92rem; font-weight: 700; color: var(--secondary-dark);">加購組數（2入/組）：</span>
+            <div class="counter-group">
+              <div class="counter-btn disabled" id="stickerMinusBtn" onclick="stepStickerQty(-1)">−</div>
+              <div class="counter-val" id="stickerQtyVal">0</div>
+              <div class="counter-btn disabled" id="stickerPlusBtn" onclick="stepStickerQty(1)">＋</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 即時金額試算 -->
+      <div class="live-summary-bar">
+        <div class="live-summary-left" id="liveSummaryText">服飾 0 件・貼紙 0 組</div>
+        <div class="live-summary-right" id="liveSummaryTotal">NT$ 0</div>
+      </div>
+
+      <!-- 區塊 4: 訂單備註 -->
+      <div class="block-header" style="margin-top: 20px;">
+        <div class="block-header-title"><span class="block-tag"></span>4. 訂單備註</div>
+      </div>
+      <div class="form-group">
+        <label for="note">備註事項 (選填)</label>
+        <textarea id="note" rows="2" placeholder="若有其他特殊需求請填寫在此"></textarea>
+      </div>
+
+      <button type="button" class="btn btn-main" style="margin-top: 10px;" onclick="goToConfirm()">下一步：核對訂單明細</button>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 2: 核對明細頁 ==================== -->
+  <div id="step2" class="step-section">
+    <div class="card-box">
+      <div class="block-header">
+        <div class="block-header-title"><span class="block-tag"></span>請核對訂購明細與金額</div>
+      </div>
+      
+      <div class="receipt-card">
+        <div class="receipt-row"><span class="k">訂購姓名</span><span class="v" id="pv_name">-</span></div>
+        <div class="receipt-row"><span class="k">聯絡手機</span><span class="v" id="pv_phone">-</span></div>
+        <div class="receipt-row"><span class="k">IG 帳號</span><span class="v" id="pv_ig">-</span></div>
+        <div class="receipt-row"><span class="k">取貨方式</span><span class="v" id="pv_shipping">-</span></div>
+        <div class="receipt-row"><span class="k">訂單備註</span><span class="v" id="pv_note">-</span></div>
+        <hr style="border: none; border-top: 1.5px dashed var(--border-color); margin: 10px 0;">
+        <div class="receipt-row"><span class="k">訂購明細</span><span class="v" id="pv_items" style="white-space: pre-line;">-</span></div>
+        <div class="receipt-row"><span class="k">數量統計</span><span class="v" id="pv_qty">-</span></div>
+        <div class="receipt-row"><span class="k">商品總額</span><span class="v" id="pv_subtotal">-</span></div>
+        <div class="receipt-row"><span class="k">運費金額</span><span class="v" id="pv_fee">-</span></div>
+        <div class="receipt-row total"><span class="k">應付總額</span><span class="v" id="pv_total">-</span></div>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-outline" onclick="backToEdit()">← 上一頁 (修改內容)</button>
+        <button type="button" class="btn btn-main" id="submitOrderBtn" onclick="submitOrder()">確認送出訂單 ✔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 3: 訂單完成與付款 ==================== -->
+  <div id="step3" class="step-section">
+    <div class="card-box">
+      <!-- 供截圖的憑證主體 -->
+      <div id="captureArea" class="receipt-card">
+        <div style="text-align: center; margin-bottom: 14px;">
+          <span style="display: inline-block; background: #dcfce7; color: #15803d; font-size: 0.85rem; font-weight: 800; padding: 4px 14px; border-radius: 999px;">✔ 訂單已成功成立</span>
+          <h2 style="margin: 8px 0 4px; font-size: 1.3rem; color: var(--primary-dark);">購買明細確認單</h2>
+          <small style="color: var(--text-sub);">建議截圖保存，以利後續款項對帳</small>
+        </div>
+
+        <div class="receipt-row"><span class="k">訂單編號</span><span class="v" id="fin_orderId">--</span></div>
+        <div class="receipt-row"><span class="k">訂購時間</span><span class="v" id="fin_time">--</span></div>
+        <div class="receipt-row"><span class="k">訂購姓名</span><span class="v" id="fin_name">--</span></div>
+        <div class="receipt-row"><span class="k">聯絡電話</span><span class="v" id="fin_phone">--</span></div>
+        <div class="receipt-row"><span class="k">IG 帳號</span><span class="v" id="fin_ig">--</span></div>
+        <div class="receipt-row"><span class="k">取貨資訊</span><span class="v" id="fin_shipping">--</span></div>
+        <hr style="border: none; border-top: 1.5px dashed var(--border-color); margin: 10px 0;">
+        <div class="receipt-row"><span class="k">購買明細</span><span class="v" id="fin_items" style="white-space: pre-line;">--</span></div>
+        <div class="receipt-row total"><span class="k">應匯款總額</span><span class="v" id="fin_total">--</span></div>
+
+        <!-- 付款資訊欄位 -->
+        <div class="payment-box">
+          <h4>▍付款資訊</h4>
+          <p><strong>戶名：</strong>林家宏</p>
+          <p><strong>銀行：</strong>中國信託 (822)</p>
+          <p><strong>分行：</strong>營業部 (0901)</p>
+          <p><strong>帳號：</strong>901560229420</p>
+          <p style="margin-top: 8px; font-weight: 800; color: #dc2626;">※ 建議截圖保存，完成請私訊 IG: Just20240811</p>
+        </div>
+      </div>
+
+      <!-- 功能按鈕 -->
+      <button type="button" class="btn btn-save" id="savePicBtn">📸 儲存訂單明細圖片 (截圖存檔)</button>
+      
+      <!-- Instagram 官方漸層 Logo 連結按鈕 -->
+      <a href="https://instagram.com/Just20240811" target="_blank" class="btn-ig">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        私訊 IG: Just20240811 完成對帳
+      </a>
+      <button type="button" class="btn btn-outline" style="margin-top: 10px;" onclick="location.reload()">再填寫一筆</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== 尺寸參考表彈出視窗 ==================== -->
+<div class="modal-overlay" id="sizeModal" onclick="closeSizeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title" id="sizeModalTitle">📏 尺寸參考表</span>
+      <button type="button" class="modal-close-btn" onclick="forceCloseSizeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <img id="sizeModalImg" src="" alt="尺寸參考表" onload="document.getElementById('sizeModalFallback').style.display='none'; this.style.display='block';" onerror="this.style.display='none'; document.getElementById('sizeModalFallback').style.display='block';">
+      <div class="modal-fallback-msg" id="sizeModalFallback">尚未上傳此款式尺寸表圖片</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 已更新為您提供的最新 Google Apps Script Web App 網址
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzwQW6P2wpNzLMGB4nlN008qMVKRcDz_3SdJ6hrEgjP5q9SVLT8Y1nCOlLqUSLeTo-t/exec";
+
+  const PRODUCTS = {
+    hoodie: {
+      name: "成人帽 T",
+      price: 1380,
+      sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+      defaultSize: "L"
+    },
+    longsleeve: {
+      name: "成人薄長袖",
+      price: 980,
+      sizes: ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"],
+      defaultSize: "L"
+    },
+    kids: {
+      name: "兒童帽 T",
+      price: 850,
+      sizes: ["110", "120", "130", "150"],
+      defaultSize: "120"
+    }
+  };
+
+  const STICKER_PRICE = 200;
+
+  let currentShipping = "7-11";
+  let stickerQty = 0;
+  let rowCounter = 0;
+
+  // 開啟尺寸表彈窗
+  function openSizeModal(title, imgSrc) {
+    document.getElementById('sizeModalTitle').innerText = '📏 ' + title;
+    const imgEl = document.getElementById('sizeModalImg');
+    document.getElementById('sizeModalFallback').style.display = 'none';
+    imgEl.style.display = 'block';
+    imgEl.src = imgSrc;
+    document.getElementById('sizeModal').classList.add('show');
+  }
+
+  function closeSizeModal(e) {
+    if (e.target.id === 'sizeModal') {
+      forceCloseSizeModal();
+    }
+  }
+
+  function forceCloseSizeModal() {
+    document.getElementById('sizeModal').classList.remove('show');
+  }
+
+  // 初始化：每個服飾類別預設顯示一列（數量 0），方便直接調整或新增其他尺寸
+  window.addEventListener('DOMContentLoaded', () => {
+    addVariantRow('hoodie');
+    addVariantRow('longsleeve');
+    addVariantRow('kids');
+    recalcCart();
+  });
+
+  // 新增一列尺寸選購列
+  function addVariantRow(productKey) {
+    const prod = PRODUCTS[productKey];
+    const listEl = document.getElementById(`list_${productKey}`);
+    const rowId = `vrow_${++rowCounter}`;
+    const isFirstRow = listEl.children.length === 0;
+
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'variant-row';
+    rowDiv.id = rowId;
+    rowDiv.dataset.product = productKey;
+
+    let optionsHtml = prod.sizes.map(sz =>
+      `<option value="${sz}" ${sz === prod.defaultSize ? 'selected' : ''}>尺寸：${sz}</option>`
+    ).join('');
+
+    rowDiv.innerHTML = `
+      <select class="size-select" onchange="recalcCart()">
+        ${optionsHtml}
+      </select>
+      <div class="counter-group">
+        <div class="counter-btn" onclick="stepRowQty('${rowId}', -1)">−</div>
+        <div class="counter-val" id="${rowId}_qty">0</div>
+        <div class="counter-btn" onclick="stepRowQty('${rowId}', 1)">＋</div>
+      </div>
+      ${isFirstRow ? '' : `<button type="button" class="remove-row-btn" title="刪除此列" onclick="removeVariantRow('${rowId}')">✕</button>`}
+    `;
+
+    listEl.appendChild(rowDiv);
+    recalcCart();
+  }
+
+  // 刪除尺寸列
+  function removeVariantRow(rowId) {
+    const el = document.getElementById(rowId);
+    if (el) el.remove();
+    recalcCart();
+  }
+
+  // 調整單列數量
+  function stepRowQty(rowId, delta) {
+    const valEl = document.getElementById(`${rowId}_qty`);
+    let val = parseInt(valEl.innerText, 10) || 0;
+    val += delta;
+    if (val < 0) val = 0;
+    if (val > 50) val = 50;
+    valEl.innerText = val;
+    recalcCart();
+  }
+
+  // 調整貼紙組數（需至少有買 1 件服飾才可加購，無上限，每組兩入 NT$200）
+  function stepStickerQty(delta) {
+    const cart = getCartSummary();
+    if (cart.apparelQty < 1) {
+      stickerQty = 0;
+      recalcCart();
+      return;
+    }
+    stickerQty += delta;
+    if (stickerQty < 0) stickerQty = 0;
+    if (stickerQty > 99) stickerQty = 99;
+    recalcCart();
+  }
+
+  // 彙整購物車內容（自動合併同款式同尺寸）
+  function getCartSummary() {
+    const mergedMap = {};
+    const orderedKeys = [];
+    let apparelQty = 0;
+    let apparelSubtotal = 0;
+
+    ['hoodie', 'longsleeve', 'kids'].forEach(pKey => {
+      const prod = PRODUCTS[pKey];
+      const rows = document.querySelectorAll(`#list_${pKey} .variant-row`);
+      rows.forEach(row => {
+        const size = row.querySelector('.size-select').value;
+        const qty = parseInt(row.querySelector('.counter-val').innerText, 10) || 0;
+        if (qty > 0) {
+          const mapKey = `${pKey}__${size}`;
+          if (!mergedMap[mapKey]) {
+            mergedMap[mapKey] = {
+              productKey: pKey,
+              name: prod.name,
+              size: size,
+              price: prod.price,
+              qty: 0
+            };
+            orderedKeys.push(mapKey);
+          }
+          mergedMap[mapKey].qty += qty;
+          apparelQty += qty;
+          apparelSubtotal += qty * prod.price;
+        }
+      });
+    });
+
+    // 若沒有任何服飾，貼紙自動歸零
+    if (apparelQty < 1) {
+      stickerQty = 0;
+    }
+
+    const stickerSubtotal = stickerQty * STICKER_PRICE;
+    const itemSubtotal = apparelSubtotal + stickerSubtotal;
+    const shippingFee = (currentShipping === '7-11') ? 60 : 0;
+    const grandTotal = itemSubtotal + shippingFee;
+
+    const lines = orderedKeys.map(k => {
+      const item = mergedMap[k];
+      return `${item.name} (${item.size}) x ${item.qty}`;
+    });
+    if (stickerQty > 0) {
+      lines.push(`聯名限定貼紙 (兩入一組) x ${stickerQty} 組`);
+    }
+
+    return {
+      itemsList: orderedKeys.map(k => mergedMap[k]),
+      apparelQty,
+      stickerQty,
+      itemSubtotal,
+      shippingFee,
+      grandTotal,
+      itemDesc: lines.join('\n'),
+      itemDescInline: lines.join(' / ')
+    };
+  }
+
+  // 更新貼紙解鎖狀態與即時試算條
+  function recalcCart() {
+    const cart = getCartSummary();
+
+    const stickerCard = document.getElementById('stickerCard');
+    const lockMsg = document.getElementById('stickerLockMsg');
+    const unlockMsg = document.getElementById('stickerUnlockMsg');
+    const minusBtn = document.getElementById('stickerMinusBtn');
+    const plusBtn = document.getElementById('stickerPlusBtn');
+    const stickerValEl = document.getElementById('stickerQtyVal');
+
+    stickerValEl.innerText = cart.stickerQty;
+
+    if (cart.apparelQty >= 1) {
+      stickerCard.classList.remove('sticker-locked');
+      lockMsg.style.display = 'none';
+      unlockMsg.style.display = 'block';
+      plusBtn.classList.remove('disabled');
+      if (cart.stickerQty > 0) {
+        minusBtn.classList.remove('disabled');
+      } else {
+        minusBtn.classList.add('disabled');
+      }
+    } else {
+      stickerCard.classList.add('sticker-locked');
+      lockMsg.style.display = 'block';
+      unlockMsg.style.display = 'none';
+      minusBtn.classList.add('disabled');
+      plusBtn.classList.add('disabled');
+    }
+
+    document.getElementById('liveSummaryText').innerText =
+      `服飾 ${cart.apparelQty} 件・貼紙 ${cart.stickerQty} 組`;
+    document.getElementById('liveSummaryTotal').innerText =
+      `NT$ ${cart.itemSubtotal.toLocaleString()}`;
+  }
+
+  // 取件方式切換
+  function selectShipping(type) {
+    currentShipping = type;
+    const tab711 = document.getElementById('tab711');
+    const tabHualien = document.getElementById('tabHualien');
+    const storeArea = document.getElementById('storeArea');
+    const hualienNotice = document.getElementById('hualienNotice');
+
+    if (type === '7-11') {
+      tab711.classList.add('active');
+      tabHualien.classList.remove('active');
+      storeArea.style.display = 'block';
+      hualienNotice.style.display = 'none';
+    } else {
+      tabHualien.classList.add('active');
+      tab711.classList.remove('active');
+      storeArea.style.display = 'none';
+      hualienNotice.style.display = 'block';
+    }
+    recalcCart();
+  }
+
+  // 前往步驟 2：核對明細
+  function goToConfirm() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const igHandle = document.getElementById('igHandle').value.trim();
+    const note = document.getElementById('note').value.trim();
+
+    if (!name) return alert('請填寫訂購人真實姓名！');
+    if (!phone) return alert('請填寫聯絡手機號碼！');
+    if (!igHandle) return alert('請填寫 IG 帳號名稱以利核對款項！');
+
+    if (currentShipping === '7-11') {
+      const sNum = document.getElementById('storeNumber').value.trim();
+      const sName = document.getElementById('storeName').value.trim();
+      if (!sNum) return alert('請填寫 7-11 門市店號！');
+      if (!sName) return alert('請填寫 7-11 門市店名！');
+    }
+
+    const cart = getCartSummary();
+    if (cart.apparelQty < 1) {
+      return alert('請至少選購 1 件聯名服飾！');
+    }
+
+    document.getElementById('pv_name').innerText = name;
+    document.getElementById('pv_phone').innerText = phone;
+    document.getElementById('pv_ig').innerText = igHandle;
+    document.getElementById('pv_note').innerText = note || '無';
+
+    if (currentShipping === '7-11') {
+      const sNum = document.getElementById('storeNumber').value.trim();
+      const sName = document.getElementById('storeName').value.trim();
+      document.getElementById('pv_shipping').innerText = `7-11 ${sName} (店號:${sNum})`;
+    } else {
+      document.getElementById('pv_shipping').innerText = '花蓮面交 (到貨後通知及約地點)';
+    }
+
+    document.getElementById('pv_items').innerText = cart.itemDesc;
+    document.getElementById('pv_qty').innerText =
+      `服飾 ${cart.apparelQty} 件` + (cart.stickerQty > 0 ? ` ＋ 貼紙 ${cart.stickerQty} 組` : '');
+    document.getElementById('pv_subtotal').innerText = `NT$ ${cart.itemSubtotal.toLocaleString()}`;
+    document.getElementById('pv_fee').innerText = cart.shippingFee > 0 ? `NT$ ${cart.shippingFee}` : '免運費';
+    document.getElementById('pv_total').innerText = `NT$ ${cart.grandTotal.toLocaleString()}`;
+
+    switchStep(2);
+  }
+
+  function backToEdit() {
+    switchStep(1);
+  }
+
+  function switchStep(step) {
+    document.querySelectorAll('.step-section').forEach(s => s.classList.remove('active'));
+    document.getElementById(`step${step}`).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 正式送出訂單 (由後端回傳遞增流水號訂單編號)
+  async function submitOrder() {
+    const btn = document.getElementById('submitOrderBtn');
+    btn.disabled = true;
+    btn.innerText = "資料寫入中，請稍候...";
+
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const igHandle = document.getElementById('igHandle').value.trim();
+    const note = document.getElementById('note').value.trim();
+
+    let shippingStr = "";
+    if (currentShipping === '7-11') {
+      const sNum = document.getElementById('storeNumber').value.trim();
+      const sName = document.getElementById('storeName').value.trim();
+      shippingStr = `7-11 ${sName} (店號:${sNum})`;
+    } else {
+      shippingStr = "花蓮面交 (到貨後通知及約地點)";
+    }
+
+    const cart = getCartSummary();
+
+    const payload = {
+      name: name,
+      phone: phone,
+      igHandle: igHandle,
+      shipping: shippingStr,
+      items: cart.itemDescInline,
+      apparelQty: cart.apparelQty,
+      stickerQty: cart.stickerQty,
+      totalQty: cart.apparelQty + cart.stickerQty,
+      shippingFee: cart.shippingFee,
+      grandTotal: cart.grandTotal,
+      note: note || '無'
+    };
+
+    try {
+      // 使用 text/plain 避開 CORS 預檢並取得後端回傳的遞增訂單編號
+      const response = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (result.status === "success") {
+        document.getElementById('fin_orderId').innerText = result.orderId;
+        document.getElementById('fin_time').innerText = result.timestamp;
+        document.getElementById('fin_name').innerText = name;
+        document.getElementById('fin_phone').innerText = phone;
+        document.getElementById('fin_ig').innerText = igHandle;
+        document.getElementById('fin_shipping').innerText = shippingStr;
+        document.getElementById('fin_items').innerText = cart.itemDesc;
+        document.getElementById('fin_total').innerText = `NT$ ${cart.grandTotal.toLocaleString()}`;
+
+        switchStep(3);
+      } else {
+        throw new Error(result.message || "後端寫入錯誤");
+      }
+
+    } catch (err) {
+      alert("訂單送出失敗，請檢查網路連線或稍後再試！");
+      btn.disabled = false;
+      btn.innerText = "確認送出訂單 ✔";
+    }
+  }
+
+  // 截圖儲存明細
+  document.getElementById('savePicBtn').addEventListener('click', () => {
+    const area = document.getElementById('captureArea');
+    html2canvas(area, { scale: 2, useCORS: true }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = `HCC訂單_${document.getElementById('fin_orderId').innerText}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  });
+</script>
+
+</body>
+</html>
